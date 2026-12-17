@@ -77,9 +77,9 @@ export function logo(size = 30) {
 
 const LABEL = {
   visible: ['Visible', 'Snap your fingers to vanish'],
-  dusting: ['Turning to dust…', ''],
+  dusting: ['Turning to dust…', 'Snap detected'],
   invisible: ['Invisible', 'Snap again to come back'],
-  returning: ['Coming back…', ''],
+  returning: ['Coming back…', 'Snap detected'],
   loading: ['Loading models…', 'First start takes a few seconds'],
 };
 

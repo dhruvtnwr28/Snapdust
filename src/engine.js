@@ -1,6 +1,6 @@
 // SnapDust engine: camera stream in -> processed stream out.
 // Per frame: small segmentation (CPU-light) + hand tracking + GPU compositing.
-import { ImageSegmenter, HandLandmarker } from '@mediapipe/tasks-vision';
+import { ImageSegmenter, HandLandmarker } from './vendor/tasks-vision.mjs';
 import { gsap } from 'gsap';
 import { Renderer, P_MAX } from './gl.js';
 import { SnapDetector, SoundDetector } from './snap.js';

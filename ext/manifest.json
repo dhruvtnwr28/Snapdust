@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "SnapDust",
-  "version": "0.2.0",
-  "description": "Snap your fingers in Google Meet to turn to dust and vanish. Snap again to come back.",
+  "version": "1.0.0",
+  "description": "Snap your fingers on a Google Meet call to crumble into dust and vanish. Snap again to come back.",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",

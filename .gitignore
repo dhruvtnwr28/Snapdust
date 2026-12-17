@@ -3,3 +3,5 @@ node_modules/
 # your own snap clips stay local (only the trained model JSON is committed)
 training/videos/
 src/vendor/
+store/build/
+store/*.zip

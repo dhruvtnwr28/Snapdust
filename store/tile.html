@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box} body{width:440px;height:280px;overflow:hidden;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#f3ede4;background:#0e0d0c;position:relative}
+canvas{position:absolute;right:-60px;top:0;width:330px;height:280px;object-fit:cover}
+.fade{position:absolute;inset:0;background:linear-gradient(90deg,#0e0d0c 0%,#0e0d0c 30%,rgba(14,13,12,.85) 45%,rgba(14,13,12,.35) 65%,rgba(14,13,12,0) 85%)}
+.t{position:absolute;left:26px;top:58px} .b{display:flex;align-items:center;gap:10px;font-weight:800;font-size:28px}
+.s{margin-top:12px;font-size:17px;line-height:1.35;color:#d8c9b4;max-width:200px} .s em{font-style:normal;color:#f0c88d;font-weight:700}
+</style></head><body><canvas id="c" width="660" height="560"></canvas><div class="fade"></div>
+<div class="t"><div class="b" id="b">SnapDust</div><div class="s">Snap your fingers in Google Meet. <em>Turn to dust.</em></div></div>
+<script src="illustration.js"></script><script src="build/gen.js"></script>
+<script>document.getElementById('b').prepend(sdLogo(34)); const c=document.getElementById('c'); const big=document.createElement('canvas'); big.width=1320; big.height=744; drawScene(big,0.42); c.getContext('2d').drawImage(big,330,40,660,560,0,0,660,560);</script>
+</body></html>

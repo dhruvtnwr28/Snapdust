@@ -1,6 +1,6 @@
 {
   "name": "snapdust",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "description": "Snap your fingers in Google Meet to turn to dust",
   "main": "index.js",
   "scripts": {
