@@ -44,6 +44,13 @@ button.primary:hover { background: linear-gradient(180deg,#f1c68a,#d49758); }
   box-shadow: 0 10px 30px rgba(0,0,0,.4); cursor: pointer; place-items: center; position: relative; }
 .mini .dot { position: absolute; right: 2px; top: 2px; }
 .collapsed .card { display: none; } .collapsed .mini { display: grid; }
+.sw { width: 40px; height: 23px; border-radius: 99px; border: 0; padding: 0; background: rgba(255,255,255,.14); position: relative; cursor: pointer; flex: none; transition: background .2s; }
+.sw::after { content: ""; position: absolute; left: 3px; top: 3px; width: 17px; height: 17px; border-radius: 50%; background: #f3ede4; transition: transform .2s; }
+.sw.on { background: #c98b4c; } .sw.on::after { transform: translateX(17px); }
+.off .status, .off .row, .off .note { opacity: .4; pointer-events: none; filter: grayscale(.6); }
+.offmsg { display: none; margin: 12px 0 2px; font-size: 12.5px; color: #cfc6b9; }
+.off .offmsg { display: block; }
+.dot.off { background: transparent; border: 1.5px solid #6f675d; box-shadow: none; }
 `;
 
 function h(tag, props = {}, ...kids) {
@@ -76,7 +83,7 @@ const LABEL = {
   loading: ['Loading models…', 'First start takes a few seconds'],
 };
 
-export function createPanel({ onCapture, onSnap }) {
+export function createPanel({ onCapture, onSnap, onActive }) {
   const host = h('div');
   host.id = 'snapdust-panel';
   const root = host.attachShadow({ mode: 'closed' });
@@ -91,8 +98,10 @@ export function createPanel({ onCapture, onSnap }) {
   const capBtn = h('button', { class: 'btn', onclick: () => onCapture() }, 'Capture background');
   const snapBtn = h('button', { class: 'btn primary', onclick: () => onSnap() }, 'Snap ✦');
   const collapse = h('button', { class: 'iconbtn', title: 'Minimise', onclick: () => setCollapsed(true) }, '–');
-  const head = h('div', { class: 'head' }, logo(), h('div', { class: 'grow' }, h('div', { class: 'title' }, 'SnapDust'), sub), collapse);
-  const card = h('div', { class: 'card' }, head, h('div', { class: 'status' }, dot, statusText, hand), h('div', { class: 'row' }, capBtn, snapBtn), note);
+  const sw = h('button', { class: 'sw on', role: 'switch', 'aria-checked': 'true', title: 'Turn SnapDust on / off', onclick: () => onActive?.(!active) });
+  const head = h('div', { class: 'head' }, logo(), h('div', { class: 'grow' }, h('div', { class: 'title' }, 'SnapDust'), sub), sw, collapse);
+  const offmsg = h('div', { class: 'offmsg' }, 'Off — your normal camera is being sent. Flip the switch to turn the snap effect back on.');
+  const card = h('div', { class: 'card' }, head, offmsg, h('div', { class: 'status' }, dot, statusText, hand), h('div', { class: 'row' }, capBtn, snapBtn), note);
   const miniDot = h('span', { class: 'dot' });
   const mini = h('div', { class: 'mini', title: 'SnapDust', onclick: () => setCollapsed(false) }, logo(28), miniDot);
   const wrap = h('div', { class: 'wrap' }, card, mini);
@@ -126,8 +135,20 @@ export function createPanel({ onCapture, onSnap }) {
   head.addEventListener('pointerup', () => (drag = null));
 
   let hasBg = false;
+  let active = true;
+  let lastState = 'loading';
   const api = {
+    setActive(on) {
+      active = !!on;
+      sw.classList.toggle('on', active); sw.setAttribute('aria-checked', String(active));
+      wrap.classList.toggle('off', !active);
+      if (!active) { sub.textContent = 'Turned off'; miniDot.className = 'dot off'; }
+      else api.setState(lastState);
+      gsap.fromTo(card, { scale: 0.98 }, { scale: 1, duration: 0.3, ease: 'back.out(3)' });
+    },
     setState(s) {
+      lastState = s;
+      if (!active) return;
       const [t, d] = LABEL[s] || [s, ''];
       statusText.textContent = t; sub.textContent = d || 'Working…';
       dot.className = miniDot.className = 'dot ' + s;

@@ -17,12 +17,20 @@ chrome.storage.onChanged.addListener((c) => {
   for (const k in c) cfg[k] = c[k].newValue;
   root.dataset.snapdustOn = cfg.enabled ? '1' : '0';
   for (const e of engines.values()) e.updateSettings(cfg);
+  if ('enabled' in c) panel?.setActive(cfg.enabled);
   if (panel && !cfg.showPanel) { panel.destroy(); panel = null; }
   else if (!panel && cfg.showPanel && current) { ensurePanel(); panel.setState(current.state); panel.setBackground(current.hasCaptured); }
 });
 
 function ensurePanel() {
-  if (!panel && cfg.showPanel) panel = createPanel({ onCapture: () => current?.captureBackground(), onSnap: () => current?.toggle() });
+  if (!panel && cfg.showPanel) {
+    panel = createPanel({
+      onCapture: () => current?.captureBackground(),
+      onSnap: () => current?.toggle(),
+      onActive: (on) => chrome.storage.local.set({ enabled: on }), // syncs popup, Studio and every Meet tab
+    });
+    panel.setActive(cfg.enabled);
+  }
   return panel;
 }
 

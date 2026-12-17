@@ -17,7 +17,7 @@ chrome.storage.local.get(DEFAULTS, (s) => {
 
 function setEnabledUI(on) {
   document.body.classList.toggle('off-all', !on);
-  $('status').textContent = on ? 'Active in Google Meet' : 'Turned off';
+  $('status').textContent = on ? 'On — snap to vanish in Google Meet' : 'Off — your camera is untouched';
 }
 $('enabled').onchange = (e) => { chrome.storage.local.set({ enabled: e.target.checked }); setEnabledUI(e.target.checked); };
 $('sound').onchange = (e) => chrome.storage.local.set({ requireSound: e.target.checked });

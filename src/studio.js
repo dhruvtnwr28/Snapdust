@@ -2,12 +2,13 @@ import { gsap } from 'gsap';
 import { SnapDust } from './engine.js';
 
 const $ = (id) => document.getElementById(id);
-const DEFAULTS = { requireSound: false, density: 45000, plate: null };
+const DEFAULTS = { enabled: true, requireSound: false, density: 45000, plate: null };
 const LABEL = { visible: 'Visible', dusting: 'Turning to dust…', invisible: 'Invisible', returning: 'Coming back…', loading: 'Loading models…' };
 let eng = null;
 let settings = { ...DEFAULTS };
 
 function setState(s) {
+  if (settings.enabled === false && eng) { $('state').textContent = 'Off'; $('dot').className = 'dot off'; return; }
   $('state').textContent = LABEL[s] || s;
   $('dot').className = 'dot ' + s;
   $('snap').textContent = s === 'invisible' || s === 'returning' ? 'Snap back ✦' : 'Snap ✦';
@@ -25,6 +26,22 @@ chrome.storage.local.get(DEFAULTS, (s) => {
   $('sound').checked = s.requireSound;
   $('density').value = s.density; $('densV').textContent = Math.round(s.density / 1000) + 'k grains';
   showPlate(s.plate);
+  showEnabled(s.enabled);
+});
+
+function showEnabled(on) {
+  $('enabled').checked = on;
+  $('onHint').textContent = on ? 'On — snaps turn you to dust' : 'Off — plain camera, snaps ignored';
+  document.body.classList.toggle('is-off', !on);
+  if (!on) { $('state').textContent = eng ? 'Off' : $('state').textContent; $('dot').className = 'dot off'; }
+  else if (eng) setState(eng.state);
+}
+$('enabled').onchange = (e) => chrome.storage.local.set({ enabled: e.target.checked });
+chrome.storage.onChanged.addListener((c) => {
+  if (!c.enabled) return;
+  settings.enabled = c.enabled.newValue;
+  eng?.setActive(c.enabled.newValue);
+  showEnabled(c.enabled.newValue);
 });
 
 $('sound').onchange = (e) => { chrome.storage.local.set({ requireSound: e.target.checked }); eng?.updateSettings({ requireSound: e.target.checked }); };

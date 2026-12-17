@@ -62,6 +62,7 @@ export class SnapDust {
     this.handEvery = 1;
     this.procAvg = 16;
     this.hasCaptured = false;
+    this.active = this.settings.enabled !== false; // on/off switch: off = plain camera passthrough
   }
 
   emit(name, ...a) { try { this.on[name]?.(...a); } catch (e) { console.error(e); } }
@@ -113,8 +114,24 @@ export class SnapDust {
     this.video.srcObject = null;
   }
 
+  /** On/off switch. Off = your normal camera goes straight through (no detection, no effect). */
+  setActive(on) {
+    on = !!on;
+    if (this.active === on) return;
+    this.active = on;
+    if (!on) {
+      gsap.killTweensOf(this.anim);
+      this.anim.p = 0;
+      this.pendingSnap = 0;
+      this.detector.lastReady = -1e9;
+      if (this.state !== 'visible') this.setState('visible');
+    }
+    this.emit('active', on);
+  }
+
   updateSettings(s) {
     Object.assign(this.settings, s);
+    if ('enabled' in s) this.setActive(s.enabled !== false);
     if (this.settings.requireSound && !this.sound && this.running) this.startSound();
     if (!this.settings.requireSound && this.sound) { this.sound.stop(); this.sound = null; }
   }
@@ -131,6 +148,12 @@ export class SnapDust {
     if (this.video.readyState < 2) return;
     const ts = Math.max(Math.round(t0), this.lastTs + 1); this.lastTs = ts;
     this.frameNo++;
+
+    if (!this.active && !this.capturing) { // switched off: just pass the camera through
+      this.renderer.uploadCam(this.video);
+      this.renderer.render({ p: 0, gain: this.gain, debugMask: false });
+      return;
+    }
 
     // 1) person mask at 256px
     this.sctx.drawImage(this.video, 0, 0, this.sw, this.sh);
@@ -235,6 +258,7 @@ export class SnapDust {
   }
 
   toggle() {
+    if (!this.active) return;
     const now = performance.now();
     if (now - this.lastToggle < 1200) return;
     this.lastToggle = now;
