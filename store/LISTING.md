@@ -79,7 +79,7 @@ Tick all three certifications:
 - I do not use or transfer user data for purposes that are unrelated to my item's single purpose
 - I do not use or transfer user data to determine creditworthiness or for lending purposes
 
-**Privacy policy URL:** `https://github.com/dhruv-dagar/<repo>/blob/main/PRIVACY.md` (once the repo is public)
+**Privacy policy URL:** `https://github.com/dhruvtnwr28/Snapdust/blob/main/PRIVACY.md` (once the repo is public)
 
 ## Distribution tab
 Visibility: **Public** (or **Unlisted** for a soft launch, which means only people with the link can install it).

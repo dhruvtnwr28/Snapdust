@@ -33,6 +33,6 @@ If this policy changes, the updated version will be published at this address wi
 
 ## Contact
 
-Questions? Open an issue on the SnapDust GitHub repository.
+Questions? Open an issue at https://github.com/dhruvtnwr28/Snapdust/issues
 
 _SnapDust is an independent project and is not affiliated with or endorsed by Google._
