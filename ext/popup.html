@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <div class="top">
+    <img src="icons/icon128.png" width="34" height="34" alt="">
+    <div class="grow"><div class="name">SnapDust</div><div class="small muted" id="status">Active in Google Meet</div></div>
+    <label class="switch" title="Turn SnapDust on/off"><input type="checkbox" id="enabled"><span></span></label>
+  </div>
+  <div class="card bg">
+    <div class="thumb" id="thumb">No background yet</div>
+    <div class="row between"><div><div class="label" id="bgTitle">Background</div><div class="small muted" id="bgSub">Needed for a clean vanish</div></div><button class="btn small-btn" id="capture">Capture</button></div>
+  </div>
+  <div class="card">
+    <label class="setting"><div><div class="label">Need snap sound too</div><div class="hint">Hand + click on the mic</div></div><span class="switch"><input type="checkbox" id="sound"><span></span></span></label>
+    <label class="setting"><div><div class="label">Panel in Meet</div><div class="hint">Status, capture &amp; snap buttons</div></div><span class="switch"><input type="checkbox" id="panel"><span></span></span></label>
+    <div class="setting" style="display:block"><div class="row between"><span class="label">Dust amount</span><span class="small muted" id="densV"></span></div><input type="range" id="density" min="15000" max="90000" step="5000"></div>
+  </div>
+  <button class="btn primary wide" id="studio">Open Studio</button>
+  <p class="small muted foot">After turning it on or off, reload the Meet tab.</p>
+  <script src="popup.js"></script>
+</body></html>

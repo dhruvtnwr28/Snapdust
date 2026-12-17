@@ -1,0 +1,73 @@
+{
+  "features": [
+    "thumb_middle",
+    "thumb_index",
+    "middle_wrist",
+    "middle_mcp",
+    "middle_thumbbase",
+    "index_wrist",
+    "ring_wrist",
+    "thumb_wrist"
+  ],
+  "mean": [
+    0.5333,
+    0.4202,
+    0.982,
+    0.7851,
+    0.3328,
+    1.0743,
+    0.6631,
+    1.335
+  ],
+  "std": [
+    0.2073,
+    0.1425,
+    0.372,
+    0.1153,
+    0.2941,
+    0.2949,
+    0.1339,
+    0.0157
+  ],
+  "ready": {
+    "w": [
+      -0.7458,
+      -0.7063,
+      0.7188,
+      0.6397,
+      0.718,
+      0.7183,
+      0.494,
+      -0.0037
+    ],
+    "b": -2.1985
+  },
+  "snapped": {
+    "w": [
+      0.7458,
+      0.7063,
+      -0.7188,
+      -0.6397,
+      -0.718,
+      -0.7183,
+      -0.494,
+      0.0037
+    ],
+    "b": 2.1985
+  },
+  "gates": {
+    "ready_thumb_middle_max": 0.472,
+    "ready_middle_wrist_min": 1.106,
+    "snapped_middle_thumbbase_max": 0.373,
+    "snapped_middle_wrist_max": 1.106
+  },
+  "window_ms": 900,
+  "trained_on": [
+    "snap-01.MOV"
+  ],
+  "samples": {
+    "ready": 30,
+    "snapped": 68
+  },
+  "train_accuracy": 1.0
+}

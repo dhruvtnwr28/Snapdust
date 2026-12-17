@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SnapDust Studio</title>
+<link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="studio.css"></head>
+<body>
+<header>
+  <div class="row"><img src="icons/icon128.png" width="34" height="34" alt=""><div><div class="brand">SnapDust <span>Studio</span></div><div class="muted small">Practise your snap and save your background before a call</div></div></div>
+  <div class="row small muted"><span id="fps">— fps</span></div>
+</header>
+<main>
+  <section class="stage">
+    <video id="out" muted playsinline></video>
+    <div class="chip"><span class="dot loading" id="dot"></span><span id="state">Camera off</span></div>
+    <div class="overlay" id="start">
+      <img src="icons/icon128.png" width="72" height="72" alt="">
+      <h1>Snap to vanish</h1>
+      <p class="muted">Turns you to dust on camera when you snap your fingers, then brings you back on the next snap.</p>
+      <button class="btn primary big" id="go">Start camera</button>
+    </div>
+    <div class="overlay count" id="count"><div class="n" id="countN">3</div><div class="muted" id="countT">Step out of the camera’s view</div></div>
+  </section>
+  <aside>
+    <div class="card">
+      <h3>Snap</h3>
+      <button class="btn primary wide" id="snap" disabled>Snap ✦</button>
+      <p class="small muted">Or snap for real. Keyboard: <kbd>Space</kbd> here, <kbd>Alt</kbd>+<kbd>S</kbd> in Meet.</p>
+    </div>
+    <div class="card">
+      <h3>Snap detector</h3>
+      <div class="meterrow"><span>Ready pose</span><div class="meter"><i id="mReady"></i></div></div>
+      <div class="meterrow"><span>Snapped pose</span><div class="meter"><i id="mSnap"></i></div></div>
+      <div class="armed small" id="armed">No hand in view</div>
+      <p class="small muted">Press your thumb against your middle finger (<b>Ready</b> lights up), then snap so the middle finger hits your palm. Keep your hand in front of the camera.</p>
+    </div>
+    <div class="card">
+      <h3>Background</h3>
+      <div class="thumb" id="thumb">Not captured yet</div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn wide" id="capture" disabled>Capture background</button>
+        <button class="btn ghost" id="clear" title="Forget saved background">Clear</button>
+      </div>
+      <p class="small muted" id="bgNote">After a 3-second countdown, step out of view. The empty room is shown where you were, so you vanish cleanly. Your camera and lighting should stay the same.</p>
+    </div>
+    <div class="card">
+      <h3>Settings</h3>
+      <label class="setting"><div><div class="label">Need snap sound too</div><div class="hint">Fewer false triggers, but needs the mic</div></div><span class="switch"><input type="checkbox" id="sound"><span></span></span></label>
+      <label class="setting"><div><div class="label">Show detected body</div><div class="hint">Debug: tint the area that vanishes</div></div><span class="switch"><input type="checkbox" id="debug"><span></span></span></label>
+      <div class="setting" style="display:block"><div class="row" style="justify-content:space-between"><span class="label">Dust amount</span><span class="small muted" id="densV"></span></div><input type="range" id="density" min="15000" max="90000" step="5000"></div>
+    </div>
+  </aside>
+</main>
+<script src="studio.js"></script>
+</body></html>

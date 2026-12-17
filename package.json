@@ -1,0 +1,19 @@
+{
+  "name": "snapdust",
+  "version": "0.2.0",
+  "description": "Snap your fingers in Google Meet to turn to dust",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "esbuild src/main-world.js src/content.js src/studio.js src/popup.js --bundle --format=iife --outdir=ext --minify --loader:.json=json --external:node:fs --external:node:crypto --external:node:path --external:node:url",
+    "prebuild": "node scripts-glue.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^1.4.0",
+    "esbuild": "^0.28.2",
+    "gsap": "^3.15.1"
+  }
+}

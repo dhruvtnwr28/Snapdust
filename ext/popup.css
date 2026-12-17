@@ -1,0 +1,13 @@
+body { width: 320px; padding: 14px; display: flex; flex-direction: column; gap: 12px;
+  background: radial-gradient(120% 60% at 0% 0%, rgba(201,139,76,.16), transparent 60%), var(--bg); }
+.top { display: flex; align-items: center; gap: 10px; }
+.grow { flex: 1; }
+.name { font-weight: 800; font-size: 16px; }
+.card { padding: 12px 14px; }
+.bg { display: flex; flex-direction: column; gap: 10px; }
+.between { justify-content: space-between; }
+.label { font-weight: 600; }
+.small-btn { height: 34px; padding: 0 12px; font-size: 13px; }
+.wide { width: 100%; }
+.foot { margin: -4px 0 0; text-align: center; }
+.off-all .card, .off-all #studio { opacity: .45; pointer-events: none; }

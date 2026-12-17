@@ -1,0 +1,5 @@
+node_modules/
+.DS_Store
+# your own snap clips stay local (only the trained model JSON is committed)
+training/videos/
+src/vendor/
